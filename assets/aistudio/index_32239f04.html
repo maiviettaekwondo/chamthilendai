@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Đăng Nhập Hệ Thống Chấm Thi</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root { --bg: #0d1117; --panel: #161b22; --border: #30363d; --white: #f5f7fa; --blue: #1d6ff2; }
+    * { box-sizing: border-box; font-family: "Segoe UI", sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--white); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 15px; }
+    .card { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+    h2 { text-align: center; margin-bottom: 5px; color: #f1c40f; }
+    .sub { text-align: center; color: #FFFFFF; font-size: 14px; margin-bottom: 25px; }
+    .form-group { margin-bottom: 20px; position: relative; }
+    label { display: block; margin-bottom: 8px; color: #FFFFFF; font-size: 14px; }
+    select, input { width: 100%; padding: 12px; background: #010409; border: 1px solid var(--border); border-radius: 6px; color: #fff; font-size: 16px; }
+    .eye { position: absolute; right: 12px; top: 38px; cursor: pointer; color: #8b949e; user-select: none; font-size: 18px; }
+    .btn { width: 100%; padding: 14px; background: var(--blue); border: none; border-radius: 6px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .err { color: #f85149; font-size: 14px; text-align: center; margin-top: 15px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>HỆ THỐNG CHẤM THI LÊN ĐAI</h2>
+  <div class="sub">Võ Đường Mai Việt</div>
+  
+  <form id="loginForm">
+    <div class="form-group">
+      <label>Tên đăng nhập:</label>
+      <select id="slRole">
+        <option value="gk1">Giám Khảo 1</option>
+        <option value="gk2">Giám Khảo 2</option>
+        <option value="gk3">Giám Khảo 3</option>
+        <option value="gk4">Giám Khảo 4</option>
+        <option value="gk5">Giám Khảo 5</option>
+        <option value="vosinh">Võ Sinh xem kết quả</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="passArea">
+      <label>Mật khẩu:</label>
+      <input type="password" id="inpPass" placeholder="Nhập mật khẩu" style="background-color: #333; color: white;">
+      <style>
+      input::placeholder { color: white; opacity: 1; }
+      </style>
+      <span class="eye" id="btnTogglePass">👁️</span>
+    </div>
+    
+    <button type="submit" class="btn">VÀO HỆ THỐNG</button>
+    <div class="err" id="errBlock">⚠️ Mật khẩu Giám khảo không chính xác!</div>
+  </form>
+</div>
+
+<script>
+  const PASS_GIAM_KHAO = "giamkhaomaiviet"; // Mật khẩu chung cho các Giám khảo
+  
+  const form = document.getElementById("loginForm");
+  const slRole = document.getElementById("slRole");
+  const inpPass = document.getElementById("inpPass");
+  const passArea = document.getElementById("passArea");
+  const btnTogglePass = document.getElementById("btnTogglePass");
+  const errBlock = document.getElementById("errBlock");
+
+  // Võ sinh không cần mật khẩu, ẩn ô pass khi chọn võ sinh
+  slRole.addEventListener("change", () => {
+    if(slRole.value === "vosinh") passArea.style.display = "none";
+    else passArea.style.display = "block";
+  });
+
+  btnTogglePass.addEventListener("click", () => {
+    if (inpPass.type === "password") { inpPass.type = "text"; btnTogglePass.textContent = "🙈"; }
+    else { inpPass.type = "password"; btnTogglePass.textContent = "👁️"; }
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    errBlock.style.display = "none";
+    const role = slRole.value;
+
+    if (role === "vosinh") {
+      localStorage.setItem("thi_role", "vosinh");
+ //     window.location.href = "ketqua.html";
+      window.open("ketqua.html", "_blank");
+    } else {
+      if (inpPass.value === PASS_GIAM_KHAO) {
+        localStorage.setItem("thi_role", role);
+        window.location.href = "chamdiem.html";
+      } else {
+        errBlock.style.display = "block";
+      }
+    }
+  });
+
+//  function moKetQua() {
+//    window.open("ketqua.html", "_blank");
+//}
+</script>
+</body>
+</html>
